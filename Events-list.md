@@ -9,6 +9,41 @@ General notes:
 
 This list is sorted alphabetically based on the class they are emitted in.
 
+# Table of contents
+* [WildPHP\Core\Channels\ChannelStateManager](#wildphpcorechannelschannelstatemanager)
+    * [user.join](#userjoin)
+* [WildPHP\Core\Commands\CommandHandler](#wildphpcorecommandscommandhandler)
+    * [irc.command](#irccommand)
+* [WildPHP\Core\Connection\CapabilityHandler](#wildphpcoreconnectioncapabilityhandler)
+    * [irc.cap.acknowledged](#irccapacknowledged)
+    * [irc.cap.end](#irccapend)
+    * [irc.cap.ls](#irccapls)
+    * [irc.cap.ls.after](#irccaplsafter)
+    * [irc.cap.notAcknowledged](#irccapnotacknowledged)
+* [WildPHP\Core\Connection\IrcConnection](#wildphpcoreconnectionircconnection)
+    * [irc.line.out](#irclineout)
+    * [stream.line.in](#streamlinein)
+    * [stream.created](#streamcreated)
+    * [stream.data.in](#streamdatain)
+    * [stream.data.out](#streamdataout)
+    * [stream.closed](#streamclosed)
+* [WildPHP\Core\Connection\Parser](#wildphpcoreconnectionparser)
+    * [irc.line.in](#irclinein)
+    * [irc.line.in.{message verb}](#irclineinmessage-verb)
+* [WildPHP\Core\Connection\PingPongHandler](#wildphpcoreconnectionpingponghandler)
+    * [irc.force.close](#ircforceclose)
+* [WildPHP\Core\Connection\SASL](#wildphpcoreconnectionsasl)
+    * [irc.sasl.complete](#ircsaslcomplete)
+    * [irc.sasl.error](#ircsaslerror)
+* [WildPHP\Core\Users\UserStateManager](#wildphpcoreusersuserstatemanager)
+    * [user.account.changed](#useraccountchanged)
+    * [user.host](#userhost)
+    * [user.mode](#usermode)
+    * [user.mode.channel](#usermodechannel)
+    * [user.nick](#usernick)
+    * [user.quit](#userquit)
+    
+
 ## WildPHP\Core\Channels\ChannelStateManager
 ### user.join
 **Introduced in:** WildPHP 3.0 Beta 1
@@ -69,7 +104,7 @@ Emits when the list of available capabilities has been received from the server.
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-2. `Queue` $queue
+1. `Queue` $queue
 
 Emits after the list of available capabilities has been updated.
 
