@@ -43,6 +43,8 @@ Emits when a command is called by a user. This event does NOT mean that a comman
 
 Emits when one or more capabilities have been acknowledged by the server.
 
+***
+
 ### irc.cap.end
 **Introduced in:** WildPHP 3.0 Beta 1
 
@@ -50,8 +52,10 @@ Emits when one or more capabilities have been acknowledged by the server.
 
 Called when capability negotiation has ended (`CAP END` was sent).
 
+***
+
 ### irc.cap.ls
-**Introduced in:_ WildPHP 3.0 Beta 1
+**Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
 1. `array` $capabilities
@@ -59,13 +63,17 @@ Called when capability negotiation has ended (`CAP END` was sent).
 
 Emits when the list of available capabilities has been received from the server.
 
+***
+
 ### irc.cap.ls.after
-**Introduced in:_ WildPHP 3.0 Beta 1
+**Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
 2. `Queue` $queue
 
 Emits after the list of available capabilities has been updated.
+
+***
 
 ### irc.cap.notAcknowledged
 **Introduced in:** WildPHP 3.0 Beta 1
@@ -86,7 +94,9 @@ Emits after one or more capabilities have NOT been acknowledged by the server.
 
 Emits after the QueueItem is added to the Queue (e.g. a message is sent)
 
-## stream.line.in
+***
+
+### stream.line.in
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
@@ -94,7 +104,9 @@ Emits after the QueueItem is added to the Queue (e.g. a message is sent)
 
 Emits after a full (and probably consumable) line of data is received. This event MUST NOT be used to listen for incoming IRC data (use `irc.line.in` instead).
 
-## stream.created
+***
+
+### stream.created
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
@@ -102,7 +114,9 @@ Emits after a full (and probably consumable) line of data is received. This even
 
 Emits after the connection is set up.
 
-## stream.data.in
+***
+
+### stream.data.in
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
@@ -110,7 +124,9 @@ Emits after the connection is set up.
 
 Emits after data has been received from the socket. This event MUST NOT be used to listen for incoming IRC data (use `irc.line.in` instead).
 
-## stream.data.out
+***
+
+### stream.data.out
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
@@ -118,7 +134,9 @@ Emits after data has been received from the socket. This event MUST NOT be used 
 
 Emits after data has been sent to the socket.
 
-## stream.closed
+***
+
+### stream.closed
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:** none
@@ -134,6 +152,8 @@ Emits after the socket has been closed.
 2. `Queue` $queue
 
 Emits after data has been received and parsed into an instance of `IncomingIrcMessage`.
+
+***
 
 ### irc.line.in.{message verb}
 **Introduced in:** WildPHP 3.0 Beta 1
@@ -168,6 +188,8 @@ The first parameter is an array to maintain compatibility with the CapabilityHan
 
 Emits after SASL authentication has passed and authentication was successful.
 
+***
+
 ### irc.sasl.error
 **Introduced in:** WildPHP 3.0 Beta 1
 
@@ -185,6 +207,8 @@ Emits after SASL authentication was NOT successful (an error occurred).
 
 Emits when the user details have been updated for the specified user.
 
+***
+
 ### user.host
 **Introduced in:** WildPHP 3.0 Beta 1
 
@@ -193,6 +217,10 @@ Emits when the user details have been updated for the specified user.
 2. `string` $newUsername
 3. `string` $newHostname
 4. `Queue` $queue
+
+Emits after a user's host has been updated (requires chghost capability).
+
+***
 
 ### user.mode
 **Introduced in:** WildPHP 3.0 Beta 1
@@ -203,6 +231,8 @@ Emits when the user details have been updated for the specified user.
 4. `Queue` $queue
 
 Emits when the mode is changed for a user.
+
+***
 
 ### user.mode.channel
 **Introduced in:** WildPHP 3.0 Beta 1
@@ -215,6 +245,8 @@ Emits when the mode is changed for a user.
 
 Emits when the mode is changed for a user *in a channel*.
 
+***
+
 ### user.nick
 **Introduced in:** WildPHP 3.0 Beta 1
 
@@ -225,6 +257,8 @@ Emits when the mode is changed for a user *in a channel*.
 4. `Queue` $queue
 
 Emits when the nickname has been changed from $oldNickname to $newNickname for the specified user.
+
+***
 
 ### user.quit
 **Introduced in:** WildPHP 3.0 Beta 1
