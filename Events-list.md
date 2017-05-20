@@ -2,9 +2,9 @@
 Below is a list of events you may listen on.
 
 General notes:
-* `User` refers to an instance of `\WildPHP\Core\Users\User`
-* `Channel` refers to an instance of `\WildPHP\Core\Channels\Channel`
-* `Queue` refers to an instance of `\WildPHP\Core\Connection\Queue`
+* [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) refers to an instance of `\WildPHP\Core\Users\User`
+* [Channel](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Channels/Channel.php) refers to an instance of `\WildPHP\Core\Channels\Channel`
+* [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) refers to an instance of `\WildPHP\Core\Connection\Queue`
 * Any IRC message has the respective class in `\WildPHP\Core\Connection\IRCMessages`.
 
 This list is sorted alphabetically based on the class they are emitted in.
@@ -49,9 +49,9 @@ This list is sorted alphabetically based on the class they are emitted in.
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. `User` $user
-2. `Channel` $channel
-3. `Queue` $queue
+1. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
+2. [Channel](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Channels/Channel.php) $channel
+3. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits when a User joins the specified Channel.
 
@@ -61,10 +61,10 @@ Emits when a User joins the specified Channel.
 
 **Parameters passed:**
 1. `string` $command
-2. `Channel` $source
-3. `User` $user
+2. [Channel](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Channels/Channel.php) $source
+3. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
 4. `array` $args
-5. `ComponentContainer` $container
+5. [ComponentContainer](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/ComponentContainer.php) $container
 
 Emits when a command is called by a user. This event does NOT mean that a command was executed, just that one was found.
 
@@ -74,7 +74,7 @@ Emits when a command is called by a user. This event does NOT mean that a comman
 
 **Parameters passed:**
 1. `array` $acknowledgedCapabilities
-2. `Queue` $queue
+2. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits when one or more capabilities have been acknowledged by the server.
 
@@ -94,7 +94,7 @@ Called when capability negotiation has ended (`CAP END` was sent).
 
 **Parameters passed:**
 1. `array` $capabilities
-2. `Queue` $queue
+2. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits when the list of available capabilities has been received from the server.
 
@@ -104,7 +104,7 @@ Emits when the list of available capabilities has been received from the server.
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. `Queue` $queue
+1. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits after the list of available capabilities has been updated.
 
@@ -115,7 +115,7 @@ Emits after the list of available capabilities has been updated.
 
 **Parameters passed:**
 1. `array` $notAcknowledgedCapabilities
-2. `Queue` $queue
+2. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits after one or more capabilities have NOT been acknowledged by the server.
 
@@ -124,8 +124,8 @@ Emits after one or more capabilities have NOT been acknowledged by the server.
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. `QueueItem` $item
-2. `ComponentContainer` $container
+1. [QueueItem](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/QueueItem.php) $item
+2. [ComponentContainer](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/ComponentContainer.php) $container
 
 Emits after the QueueItem is added to the Queue (e.g. a message is sent)
 
@@ -145,7 +145,7 @@ Emits after a full (and probably consumable) line of data is received. This even
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. `Queue` $queue
+1. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits after the connection is set up.
 
@@ -183,10 +183,10 @@ Emits after the socket has been closed.
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. `IncomingIrcMessage` $ircMessage
-2. `Queue` $queue
+1. [IncomingIrcMessage](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/IncomingIrcMessage.php) $ircMessage
+2. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
-Emits after data has been received and parsed into an instance of `IncomingIrcMessage`.
+Emits after data has been received and parsed into an instance of [IncomingIrcMessage](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/IncomingIrcMessage.php).
 
 ***
 
@@ -195,13 +195,13 @@ Emits after data has been received and parsed into an instance of `IncomingIrcMe
 
 **Parameters passed:**
 1. `{message verb}` $ircMessage
-2. `Queue` $queue
+2. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits after data has been received and parsed, but emits only on a specific verb.
 For example, when listening for `PRIVMSG` messages, one can listen to `irc.line.in.privmsg`.
  
 When a specialized message class cannot be found in `WildPHP\Core\Connection\IRCMessages`,
-this event carries an instance of `IncomingIrcMessage` instead.
+this event carries an instance of [IncomingIrcMessage](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/IncomingIrcMessage.php) instead.
 
 ## WildPHP\Core\Connection\PingPongHandler
 ### irc.force.close
@@ -217,7 +217,7 @@ Emits after the connection timeout has been reached and the connection should be
 
 **Parameters passed:**
 1. `array` $array
-2. `Queue` $queue
+2. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 The first parameter is an array to maintain compatibility with the CapabilityHandler class.
 
@@ -237,8 +237,8 @@ Emits after SASL authentication was NOT successful (an error occurred).
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. `User` $user
-2. `Queue` $queue
+1. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
+2. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits when the user details have been updated for the specified user.
 
@@ -248,10 +248,10 @@ Emits when the user details have been updated for the specified user.
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. `User` $user
+1. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
 2. `string` $newUsername
 3. `string` $newHostname
-4. `Queue` $queue
+4. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits after a user's host has been updated (requires chghost capability).
 
@@ -262,8 +262,8 @@ Emits after a user's host has been updated (requires chghost capability).
 
 **Parameters passed:**
 2. `string` $mode
-3. `User` $user
-4. `Queue` $queue
+3. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
+4. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits when the mode is changed for a user.
 
@@ -273,10 +273,10 @@ Emits when the mode is changed for a user.
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. `Channel` $channel
+1. [Channel](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Channels/Channel.php) $channel
 2. `string` $mode
-3. `User` $user
-4. `Queue` $queue
+3. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
+4. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits when the mode is changed for a user *in a channel*.
 
@@ -286,10 +286,10 @@ Emits when the mode is changed for a user *in a channel*.
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. `User` $user
+1. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
 2. `string` $oldNickname
 3. `string` $newNickname
-4. `Queue` $queue
+4. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits when the nickname has been changed from $oldNickname to $newNickname for the specified user.
 
@@ -299,7 +299,7 @@ Emits when the nickname has been changed from $oldNickname to $newNickname for t
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. `User` $user
-2. `Queue` $queue
+1. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
+2. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits when the specified user has quit from the server.
