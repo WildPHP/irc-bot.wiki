@@ -10,19 +10,22 @@ General notes:
 This list is sorted alphabetically based on the class they are emitted in.
 
 # Table of contents
+* [Bootstrap](#bootstrap)
+    * [wildphp.init-modules.after](#wildphpinit-modulesafter)
 * [WildPHP\Core\Channels\ChannelStateManager](#wildphpcorechannelschannelstatemanager)
-    * [user.join](#userjoin)
+    * [channel.topic](#channeltopic)
 * [WildPHP\Core\Commands\CommandHandler](#wildphpcorecommandscommandhandler)
     * [irc.command](#irccommand)
 * [WildPHP\Core\Connection\CapabilityHandler](#wildphpcoreconnectioncapabilityhandler)
     * [irc.cap.acknowledged](#irccapacknowledged)
+    * [irc.cap.acknowledged.{capability}](#irccapacknowledgedcapability)
     * [irc.cap.end](#irccapend)
     * [irc.cap.ls](#irccapls)
-    * [irc.cap.ls.after](#irccaplsafter)
     * [irc.cap.notAcknowledged](#irccapnotacknowledged)
+    * [irc.cap.notAcknowledged.{capability}](#irccapnotacknowledgedcapability)
 * [WildPHP\Core\Connection\IrcConnection](#wildphpcoreconnectionircconnection)
     * [irc.line.out](#irclineout)
-    * [stream.line.in](#streamlinein)
+    * [irc.line.out.{message verb}](#irclineoutmessage-verb)
     * [stream.created](#streamcreated)
     * [stream.data.in](#streamdatain)
     * [stream.data.out](#streamdataout)
@@ -30,28 +33,37 @@ This list is sorted alphabetically based on the class they are emitted in.
 * [WildPHP\Core\Connection\Parser](#wildphpcoreconnectionparser)
     * [irc.line.in](#irclinein)
     * [irc.line.in.{message verb}](#irclineinmessage-verb)
+    * [stream.line.in](#streamlinein)
 * [WildPHP\Core\Connection\PingPongHandler](#wildphpcoreconnectionpingponghandler)
     * [irc.force.close](#ircforceclose)
 * [WildPHP\Core\Connection\SASL](#wildphpcoreconnectionsasl)
     * [irc.sasl.complete](#ircsaslcomplete)
-    * [irc.sasl.error](#ircsaslerror)
 * [WildPHP\Core\Users\UserStateManager](#wildphpcoreusersuserstatemanager)
     * [user.account.changed](#useraccountchanged)
     * [user.host](#userhost)
+    * [user.join](#userjoin)
+    * [user.left](#userleft)
     * [user.mode](#usermode)
     * [user.mode.channel](#usermodechannel)
     * [user.nick](#usernick)
     * [user.quit](#userquit)
     
-
-## WildPHP\Core\Channels\ChannelStateManager
-### user.join
+## Bootstrap
+### wildphp.init-modules.after
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
-1. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
-2. [Channel](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Channels/Channel.php) $channel
-3. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
+_None_
+
+Emits after all modules have been initialized.
+
+## WildPHP\Core\Channels\ChannelStateManager
+### channel.topic
+**Introduced in:** WildPHP 3.0 Beta 1
+
+**Parameters passed:**
+1. [Channel](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Channels/Channel.php) $channel
+2. `string` $newTopic
 
 Emits when a User joins the specified Channel.
 
@@ -80,6 +92,16 @@ Emits when one or more capabilities have been acknowledged by the server.
 
 ***
 
+### irc.cap.acknowledged.{capability}
+**Introduced in:** WildPHP 3.0 Beta 1
+
+**Parameters passed:**
+1. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
+
+Emits when one or more capabilities have been acknowledged by the server.
+
+***
+
 ### irc.cap.end
 **Introduced in:** WildPHP 3.0 Beta 1
 
@@ -100,22 +122,20 @@ Emits when the list of available capabilities has been received from the server.
 
 ***
 
-### irc.cap.ls.after
-**Introduced in:** WildPHP 3.0 Beta 1
-
-**Parameters passed:**
-1. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
-
-Emits after the list of available capabilities has been updated.
-
-***
-
 ### irc.cap.notAcknowledged
 **Introduced in:** WildPHP 3.0 Beta 1
 
 **Parameters passed:**
 1. `array` $notAcknowledgedCapabilities
 2. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
+
+Emits after one or more capabilities have NOT been acknowledged by the server.
+
+### irc.cap.notAcknowledged.{capability}
+**Introduced in:** WildPHP 3.0 Beta 1
+
+**Parameters passed:**
+1. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits after one or more capabilities have NOT been acknowledged by the server.
 
@@ -128,16 +148,6 @@ Emits after one or more capabilities have NOT been acknowledged by the server.
 2. [ComponentContainer](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/ComponentContainer.php) $container
 
 Emits after the QueueItem is added to the Queue (e.g. a message is sent)
-
-***
-
-### stream.line.in
-**Introduced in:** WildPHP 3.0 Beta 1
-
-**Parameters passed:**
-1. `string` $line
-
-Emits after a full (and probably consumable) line of data is received. This event MUST NOT be used to listen for incoming IRC data (use `irc.line.in` instead).
 
 ***
 
@@ -203,6 +213,16 @@ For example, when listening for `PRIVMSG` messages, one can listen to `irc.line.
 When a specialized message class cannot be found in `WildPHP\Core\Connection\IRCMessages`,
 this event carries an instance of [IncomingIrcMessage](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/IncomingIrcMessage.php) instead.
 
+***
+
+### stream.line.in
+**Introduced in:** WildPHP 3.0 Beta 1
+
+**Parameters passed:**
+1. `string` $line
+
+Emits after a full (and probably consumable) line of data is received. This event MUST NOT be used to listen for incoming IRC data (use `irc.line.in` instead).
+
 ## WildPHP\Core\Connection\PingPongHandler
 ### irc.force.close
 **Introduced in:** WildPHP 3.0 Beta 1
@@ -222,15 +242,6 @@ Emits after the connection timeout has been reached and the connection should be
 The first parameter is an array to maintain compatibility with the CapabilityHandler class.
 
 Emits after SASL authentication has passed and authentication was successful.
-
-***
-
-### irc.sasl.error
-**Introduced in:** WildPHP 3.0 Beta 1
-
-**Parameters passed:** none
-
-Emits after SASL authentication was NOT successful (an error occurred).
 
 ## WildPHP\Core\Users\UserStateManager
 ### user.account.changed
@@ -254,6 +265,30 @@ Emits when the user details have been updated for the specified user.
 4. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits after a user's host has been updated (requires chghost capability).
+
+***
+
+### user.join
+**Introduced in:** WildPHP 3.0 Beta 1
+
+**Parameters passed:**
+1. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
+2. [Channel](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Channels/Channel.php) $channel
+3. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
+
+Emits when a User joins the specified Channel.
+
+***
+
+### user.left
+**Introduced in:** WildPHP 3.0 Beta 1
+
+**Parameters passed:**
+1. [Channel](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Channels/Channel.php) $channel
+2. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
+3. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
+
+Emits when a User parts or is removed from the specified Channel.
 
 ***
 
@@ -303,3 +338,13 @@ Emits when the nickname has been changed from $oldNickname to $newNickname for t
 2. [Queue](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Connection/Queue.php) $queue
 
 Emits when the specified user has quit from the server.
+
+***
+
+### user.updated
+**Introduced in:** WildPHP 3.0 Beta 1
+
+**Parameters passed:**
+1. [User](https://github.com/WildPHP/Wild-IRC-Bot/blob/master/src/Users/User.php) $user
+
+Emits when a User has had its information updated (e.g. by a WHOX reply).
